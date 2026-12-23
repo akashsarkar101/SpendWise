@@ -194,9 +194,11 @@ a { color: inherit; text-decoration: none; }
     color: var(--paper);
     padding: 0.85rem 1.75rem;
     border-radius: 8px;
+    border: none;
     font-family: var(--font-body);
     font-size: 0.95rem;
     font-weight: 500;
+    cursor: pointer;
     transition: background 0.2s;
 }
 
@@ -705,6 +707,79 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* ------------------------------------------------------------------ */
+/* Video modal                                                         */
+/* ------------------------------------------------------------------ */
+
+.modal-open { overflow: hidden; }
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: rgba(15, 15, 15, 0.78);
+}
+
+.modal-overlay.is-open { display: flex; }
+
+.modal {
+    width: 100%;
+    max-width: 860px;
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.25rem 0.25rem 0.85rem;
+}
+
+.modal-title {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--ink);
+}
+
+.modal-close {
+    background: transparent;
+    border: none;
+    color: var(--ink-muted);
+    font-size: 1.75rem;
+    line-height: 1;
+    padding: 0 0.25rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.modal-close:hover { color: var(--ink); }
+
+.modal-video {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--ink);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.modal-video iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* ------------------------------------------------------------------ */
 /* Responsive                                                          */
 /* ------------------------------------------------------------------ */
 
@@ -729,6 +804,8 @@ a { color: inherit; text-decoration: none; }
     }
     .hero-preview { padding: 1rem; }
     .preview-stats { grid-template-columns: 1fr; }
+    .modal-overlay { padding: 0.75rem; }
+    .modal { padding: 0.75rem; }
     .policy-section { padding: 2.75rem 1.25rem 3.5rem; }
     .policy-toc { padding: 1.25rem; }
     .policy-toc ol { grid-template-columns: 1fr; }
