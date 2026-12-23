@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+
+{% block title %}Terms and Conditions — Spendly{% endblock %}
+
+{% block content %}
+
+<section class="policy-section">
+    <div class="policy-container">
+
+        <header class="policy-header">
+            <span class="policy-eyebrow">Legal</span>
+            <h1 class="policy-title">Terms and Conditions</h1>
+            <p class="policy-updated">Last updated: December 23, 2026</p>
+        </header>
+
+        <nav class="policy-toc" aria-label="Terms and Conditions sections">
+            <h2 class="policy-toc-title">On this page</h2>
+            <ol>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#acceptance">Acceptance of These Terms</a></li>
+                <li><a href="#about-spendly">About Spendly</a></li>
+                <li><a href="#current-status">Current Implementation Status</a></li>
+                <li><a href="#use-of-service">Use of the Service</a></li>
+                <li><a href="#accounts">Accounts and Registration</a></li>
+                <li><a href="#expense-information">Expense Information and Accuracy</a></li>
+                <li><a href="#no-financial-advice">No Financial Advice</a></li>
+                <li><a href="#acceptable-use">Acceptable Use</a></li>
+                <li><a href="#intellectual-property">Intellectual Property</a></li>
+                <li><a href="#third-party-services">Third-Party Services</a></li>
+                <li><a href="#disclaimers">Disclaimers of Warranties</a></li>
+                <li><a href="#limitation-of-liability">Limitation of Liability</a></li>
+                <li><a href="#changes">Changes to These Terms</a></li>
+                <li><a href="#termination">Termination</a></li>
+                <li><a href="#governing-law">Governing Law and Disputes</a></li>
+                <li><a href="#contact">Contact Information</a></li>
+            </ol>
+        </nav>
+
+        <article class="policy-content">
+
+            <section class="policy-block" id="introduction">
+                <h2 class="policy-heading">1. Introduction</h2>
+                <p class="policy-text">
+                    These Terms and Conditions govern your access to and use of Spendly, a
+                    personal expense tracker built with Flask, Python, SQLite, Jinja2, HTML,
+                    CSS, and JavaScript. Please read them carefully before using the site.
+                </p>
+                <p class="policy-text">
+                    Spendly is an early-stage project. These terms describe the application as
+                    it currently exists and identify areas that will need to be updated as new
+                    features are added.
+                </p>
+            </section>
+
+            <section class="policy-block" id="acceptance">
+                <h2 class="policy-heading">2. Acceptance of These Terms</h2>
+                <p class="policy-text">
+                    By accessing or using Spendly, you agree to be bound by these Terms and
+                    Conditions and by the Privacy Policy. If you do not agree with these terms,
+                    please do not use the site.
+                </p>
+                <p class="policy-text">
+                    You must be able to form a binding agreement under the laws that apply to
+                    you in order to use the service.
+                </p>
+            </section>
+
+            <section class="policy-block" id="about-spendly">
+                <h2 class="policy-heading">3. About Spendly</h2>
+                <p class="policy-text">
+                    Spendly is an expense tracking tool designed to help users record expenses,
+                    review spending patterns, and view summaries by category and time period.
+                    The landing page describes features that are planned for the project.
+                </p>
+                <p class="policy-text">
+                    Spendly is provided for personal organization and informational purposes.
+                    It is not a bank, payment processor, accounting firm, or financial adviser,
+                    and it does not connect to bank accounts or process payments.
+                </p>
+            </section>
+
+            <section class="policy-block" id="current-status">
+                <h2 class="policy-heading">4. Current Implementation Status</h2>
+                <p class="policy-text">
+                    At the time of these terms, Spendly is not yet fully implemented. The
+                    registration and sign-in pages display forms, but the application does not
+                    yet process or save submitted data. Routes for adding, editing, and
+                    deleting expenses are placeholders, and the database layer has not been
+                    implemented.
+                </p>
+                <p class="policy-note">
+                    <strong>Current status:</strong> no user accounts, expense records, cookies,
+                    or sessions are created or stored by the application today. Features
+                    described on the site should not be treated as active until they are
+                    implemented.
+                </p>
+                <!-- DEVELOPER: Update this section as each feature goes live. -->
+            </section>
+
+            <section class="policy-block" id="use-of-service">
+                <h2 class="policy-heading">5. Use of the Service</h2>
+                <p class="policy-text">
+                    You may use Spendly only for lawful, personal purposes and in accordance
+                    with these terms. You are responsible for your own device, internet
+                    connection, and the information you choose to enter into the application.
+                </p>
+                <p class="policy-text">
+                    Spendly may change, suspend, or discontinue any part of the service at any
+                    time. Since the application is under active development, features may be
+                    added, modified, or removed without notice.
+                </p>
+            </section>
+
+            <section class="policy-block" id="accounts">
+                <h2 class="policy-heading">6. Accounts and Registration</h2>
+                <p class="policy-text">
+                    Spendly does not currently offer working user accounts. The registration
+                    form requests a full name, email address, and password, and the sign-in
+                    form requests an email address and password, but submissions are not
+                    processed or stored and no account is created.
+                </p>
+                <p class="policy-text">
+                    If accounts are implemented in the future, you will be expected to provide
+                    accurate information, keep your sign-in credentials confidential, and take
+                    responsibility for activity under your account. Account deletion and
+                    recovery options are not available today.
+                </p>
+                <!-- DEVELOPER: Add account rules, security obligations, and deletion/recovery details once accounts exist. -->
+            </section>
+
+            <section class="policy-block" id="expense-information">
+                <h2 class="policy-heading">7. Expense Information and Accuracy</h2>
+                <p class="policy-text">
+                    Spendly is intended to store expense details that you choose to enter, such
+                    as amounts, categories, dates, and descriptions. At present, no expense
+                    information is accepted or stored because those features are not yet
+                    implemented.
+                </p>
+                <p class="policy-text">
+                    When expense entry becomes available, you will be responsible for the
+                    accuracy and completeness of the information you enter. Spendly does not
+                    verify expense data or reconcile it with bank statements or payment
+                    providers. You should not enter sensitive credentials such as bank account
+                    numbers, card numbers, or passwords.
+                </p>
+                <!-- DEVELOPER: Describe data ownership, export, and accuracy responsibilities after storage is implemented. -->
+            </section>
+
+            <section class="policy-block" id="no-financial-advice">
+                <h2 class="policy-heading">8. No Financial Advice</h2>
+                <p class="policy-text">
+                    Spendly does not provide financial, investment, tax, accounting, or legal
+                    advice. Any summaries, categories, or spending insights shown by the
+                    application are for general informational purposes only and should not be
+                    relied upon as professional advice.
+                </p>
+                <p class="policy-text">
+                    You are responsible for your own financial decisions. Consider consulting a
+                    qualified professional for advice tailored to your circumstances.
+                </p>
+            </section>
+
+            <section class="policy-block" id="acceptable-use">
+                <h2 class="policy-heading">9. Acceptable Use</h2>
+                <p class="policy-text">
+                    When using Spendly, you agree not to:
+                </p>
+                <ul class="policy-list">
+                    <li>use the service for any unlawful, fraudulent, or harmful purpose;</li>
+                    <li>attempt to gain unauthorized access to the application, server, database, or related systems;</li>
+                    <li>interfere with or disrupt the operation or security of the service;</li>
+                    <li>upload or transmit malicious code or attempt to exploit the application; or</li>
+                    <li>misrepresent your identity or impersonate another person.</li>
+                </ul>
+                <!-- DEVELOPER: Confirm acceptable-use restrictions with legal counsel before public launch. -->
+            </section>
+
+            <section class="policy-block" id="intellectual-property">
+                <h2 class="policy-heading">10. Intellectual Property</h2>
+                <p class="policy-text">
+                    Unless otherwise stated, the Spendly name, interface design, text,
+                    graphics, and application code are part of the Spendly project. You may
+                    use the service for personal, non-commercial purposes, but these terms do
+                    not grant you ownership of the application or its content.
+                </p>
+                <p class="policy-text">
+                    Third-party assets, such as fonts provided by Google Fonts, remain subject
+                    to their own licenses and terms. No trademark or registered intellectual
+                    property claim is made by these terms.
+                </p>
+                <!-- DEVELOPER: Add the copyright holder, license terms, and any open-source attributions here. -->
+            </section>
+
+            <section class="policy-block" id="third-party-services">
+                <h2 class="policy-heading">11. Third-Party Services</h2>
+                <p class="policy-text">
+                    Spendly loads web fonts from Google Fonts. When your browser requests these
+                    resources, it connects to Google's servers, and those requests are subject
+                    to Google's own terms and privacy practices. Spendly does not control those
+                    services.
+                </p>
+                <p class="policy-text">
+                    The application does not currently integrate with payment processors,
+                    analytics providers, advertising networks, or other third-party services.
+                </p>
+                <!-- DEVELOPER: List any new third-party services and link to their terms before launch. -->
+            </section>
+
+            <section class="policy-block" id="disclaimers">
+                <h2 class="policy-heading">12. Disclaimers of Warranties</h2>
+                <p class="policy-text">
+                    Spendly is provided on an "as is" and "as available" basis to the fullest
+                    extent permitted by applicable law. The project makes no warranties,
+                    express or implied, that the service will be uninterrupted, error-free,
+                    secure, or suitable for any particular purpose.
+                </p>
+                <p class="policy-text">
+                    You use Spendly at your own risk. Because the application is under
+                    development, features may be incomplete or change without notice.
+                </p>
+                <!-- DEVELOPER: Have legal counsel review warranty disclaimers for your jurisdiction. -->
+            </section>
+
+            <section class="policy-block" id="limitation-of-liability">
+                <h2 class="policy-heading">13. Limitation of Liability</h2>
+                <p class="policy-text">
+                    To the fullest extent permitted by applicable law, the Spendly project and
+                    its developer will not be liable for any indirect, incidental, special,
+                    consequential, or punitive damages, or for any loss of data, profits, or
+                    goodwill, arising from or related to your use of or inability to use the
+                    service.
+                </p>
+                <p class="policy-text">
+                    Some jurisdictions do not allow certain limitations of liability, so parts
+                    of this section may not apply to you. Nothing in these terms is intended to
+                    exclude liability that cannot be excluded by law.
+                </p>
+                <!-- DEVELOPER: Confirm liability terms and any required statutory notices with legal counsel. -->
+            </section>
+
+            <section class="policy-block" id="changes">
+                <h2 class="policy-heading">14. Changes to These Terms</h2>
+                <p class="policy-text">
+                    These Terms and Conditions may be updated as Spendly evolves. When changes
+                    are made, the "Last updated" date at the top of this page should be
+                    revised.
+                </p>
+                <p class="policy-text">
+                    Because Spendly does not currently have user accounts or a contact list, it
+                    cannot directly notify users of changes. Please review this page
+                    periodically for the current terms.
+                </p>
+                <!-- DEVELOPER: Add a notification method if accounts or a contact list are introduced. -->
+            </section>
+
+            <section class="policy-block" id="termination">
+                <h2 class="policy-heading">15. Termination</h2>
+                <p class="policy-text">
+                    Spendly may restrict, suspend, or discontinue access to the service at any
+                    time, including if these terms are violated. Because the application does
+                    not currently provide user accounts, there is no account termination
+                    process or stored account data to remove.
+                </p>
+                <p class="policy-text">
+                    Provisions that by their nature should survive termination, such as
+                    disclaimers and limitations of liability, will continue to apply.
+                </p>
+            </section>
+
+            <section class="policy-block" id="governing-law">
+                <h2 class="policy-heading">16. Governing Law and Disputes</h2>
+                <p class="policy-text">
+                    The laws that govern these terms and the process for resolving disputes
+                    have not yet been specified for this project.
+                </p>
+                <p class="policy-placeholder">
+                    [Governing law and jurisdiction placeholder — to be added by the developer]
+                </p>
+                <!-- DEVELOPER: Have legal counsel identify the governing law, jurisdiction, and dispute-resolution process before public use. -->
+            </section>
+
+            <section class="policy-block" id="contact">
+                <h2 class="policy-heading">17. Contact Information</h2>
+                <p class="policy-text">
+                    If you have questions about these Terms and Conditions, contact the
+                    developer at:
+                    <span class="policy-placeholder">[contact email placeholder — to be added by the developer]</span>
+                </p>
+                <p class="policy-text">
+                    No company name, legal entity, or mailing address has been established for
+                    this project yet. Those details will need to be added before these terms
+                    are used publicly.
+                </p>
+                <!-- DEVELOPER: Replace the contact email placeholder and add your legal identity and address where required. -->
+            </section>
+
+        </article>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,257 @@
+{% extends "base.html" %}
+
+{% block title %}Privacy Policy — Spendly{% endblock %}
+
+{% block content %}
+
+<section class="policy-section">
+    <div class="policy-container">
+
+        <header class="policy-header">
+            <span class="policy-eyebrow">Legal</span>
+            <h1 class="policy-title">Privacy Policy</h1>
+            <p class="policy-updated">Last updated: December 23, 2026</p>
+        </header>
+
+        <nav class="policy-toc" aria-label="Privacy Policy sections">
+            <h2 class="policy-toc-title">On this page</h2>
+            <ol>
+                <li><a href="#introduction">Introduction</a></li>
+                <li><a href="#information-we-collect">Information We Collect</a></li>
+                <li><a href="#how-we-use">How We Use Your Information</a></li>
+                <li><a href="#financial-data">Financial and Expense Data</a></li>
+                <li><a href="#storage-security">Data Storage and Security</a></li>
+                <li><a href="#cookies-sessions">Cookies and Session Management</a></li>
+                <li><a href="#data-sharing">Data Sharing and Third Parties</a></li>
+                <li><a href="#retention-deletion">Data Retention and Deletion</a></li>
+                <li><a href="#your-rights">Your Privacy Rights</a></li>
+                <li><a href="#childrens-privacy">Children's Privacy</a></li>
+                <li><a href="#changes">Changes to This Privacy Policy</a></li>
+                <li><a href="#contact">Contact Information</a></li>
+            </ol>
+        </nav>
+
+        <article class="policy-content">
+
+            <section class="policy-block" id="introduction">
+                <h2 class="policy-heading">1. Introduction</h2>
+                <p class="policy-text">
+                    Spendly is a personal expense tracker built with Flask, Python, SQLite,
+                    Jinja2, HTML, CSS, and JavaScript. This Privacy Policy explains what
+                    information Spendly currently collects, how that information is used, and
+                    the choices available to you.
+                </p>
+                <p class="policy-text">
+                    Spendly is an early-stage project. At the time of this policy, the account
+                    and expense features shown on the site are not yet fully implemented, and
+                    the application does not currently store user accounts or expense records.
+                    This policy describes the current implementation and identifies areas that
+                    will need to be updated as features are added.
+                </p>
+                <p class="policy-note">
+                    <strong>Current status:</strong> account registration, sign-in, and expense
+                    storage are not yet active. The registration and sign-in forms are present
+                    in the interface, but submitted data is not processed or saved by the
+                    application, and the database layer is still a placeholder.
+                </p>
+            </section>
+
+            <section class="policy-block" id="information-we-collect">
+                <h2 class="policy-heading">2. Information We Collect</h2>
+                <p class="policy-text">
+                    Spendly does not currently collect or store personal information through
+                    its application features. The information shown on the interface is as
+                    follows:
+                </p>
+                <ul class="policy-list">
+                    <li>
+                        <strong>Account details.</strong> The registration form includes fields
+                        for full name, email address, and password, and the sign-in form
+                        includes email address and password. These forms are not yet connected
+                        to working handlers, so information entered into them is not processed
+                        or stored by Spendly.
+                    </li>
+                    <li>
+                        <strong>Expense details.</strong> The routes for adding, editing, and
+                        deleting expenses are placeholders. No expense information is currently
+                        accepted, processed, or stored.
+                    </li>
+                    <li>
+                        <strong>Technical information.</strong> Like most web applications, the
+                        environment running Spendly may process standard request information
+                        needed to serve pages. Spendly does not currently use analytics,
+                        tracking pixels, or advertising tools.
+                    </li>
+                </ul>
+            </section>
+
+            <section class="policy-block" id="how-we-use">
+                <h2 class="policy-heading">3. How We Use Your Information</h2>
+                <p class="policy-text">
+                    Because Spendly does not currently store personal information, it does not
+                    use personal information for analytics, marketing, profiling, or
+                    advertising.
+                </p>
+                <p class="policy-text">
+                    If account and expense features are implemented in the future, information
+                    you provide is expected to be used only to operate Spendly: to create and
+                    manage your account, authenticate sign-in, store and display your expense
+                    records, and maintain the application.
+                </p>
+                <!-- DEVELOPER: Update this section once account and expense features are implemented. -->
+            </section>
+
+            <section class="policy-block" id="financial-data">
+                <h2 class="policy-heading">4. Financial and Expense Data</h2>
+                <p class="policy-text">
+                    Spendly is designed to record expense details such as amounts, categories,
+                    dates, and descriptions. At present, none of this information is collected
+                    or stored because the expense routes and database implementation are not yet
+                    in place.
+                </p>
+                <p class="policy-text">
+                    Spendly does not request or process bank account numbers, card numbers,
+                    banking credentials, or other payment account details. Please do not enter
+                    sensitive financial credentials or passwords into expense description or
+                    other free-text fields.
+                </p>
+                <!-- DEVELOPER: Once expense storage is implemented, describe exactly what fields are stored and where. -->
+            </section>
+
+            <section class="policy-block" id="storage-security">
+                <h2 class="policy-heading">5. Data Storage and Security</h2>
+                <p class="policy-text">
+                    Spendly is configured to use SQLite as its database, but the database
+                    schema and access layer have not yet been implemented. No user accounts or
+                    expense records are stored by the application today. For this reason,
+                    there is no personal data in the database to protect.
+                </p>
+                <p class="policy-text">
+                    The application does not currently implement encryption, password hashing,
+                    access controls, or other security safeguards in its code. No method of
+                    transmission or storage can be guaranteed to be completely secure, and
+                    Spendly cannot promise that future data will be free from unauthorized
+                    access or disclosure.
+                </p>
+                <p class="policy-text">
+                    If data storage is added, appropriate technical and organizational
+                    safeguards should be implemented and this policy should be updated to
+                    describe them accurately.
+                </p>
+                <!-- DEVELOPER: Do not claim encryption or security controls here until they are actually implemented. -->
+            </section>
+
+            <section class="policy-block" id="cookies-sessions">
+                <h2 class="policy-heading">6. Cookies and Session Management</h2>
+                <p class="policy-text">
+                    Spendly does not currently set cookies or use session management.
+                    Authentication is not yet implemented, so there is no persistent sign-in
+                    state or user session.
+                </p>
+                <p class="policy-text">
+                    Flask provides session support, but the application code does not currently
+                    use it or store session data in cookies. This policy should be updated if
+                    cookies or sessions are introduced later, including what is stored, why it
+                    is needed, and how users can control it.
+                </p>
+                <!-- DEVELOPER: Update this section if Flask sessions or any cookies are added. -->
+            </section>
+
+            <section class="policy-block" id="data-sharing">
+                <h2 class="policy-heading">7. Data Sharing and Third Parties</h2>
+                <p class="policy-text">
+                    Spendly does not sell, rent, trade, or share personal information. There
+                    are no analytics providers, advertising networks, payment processors, or
+                    other third-party integrations in the application.
+                </p>
+                <p class="policy-text">
+                    Spendly loads web fonts from Google Fonts. When your browser requests these
+                    font files, it connects to Google's servers (fonts.googleapis.com and
+                    fonts.gstatic.com), which may receive standard request information such as
+                    your IP address, browser details, and referring page. These requests are
+                    outside Spendly's control and are subject to Google's own privacy practices.
+                </p>
+                <!-- DEVELOPER: Add any future hosting, email, analytics, or other third-party services to this section. -->
+            </section>
+
+            <section class="policy-block" id="retention-deletion">
+                <h2 class="policy-heading">8. Data Retention and Deletion</h2>
+                <p class="policy-text">
+                    Spendly does not currently store user accounts or expense records, so there
+                    is no data retention period and no account or expense deletion mechanism in
+                    place. The delete-expense route is a placeholder.
+                </p>
+                <p class="policy-text">
+                    If storage is implemented later, a retention period and a way to delete
+                    accounts and expense records will need to be defined and described in this
+                    policy.
+                </p>
+                <!-- DEVELOPER: Define retention periods and deletion behavior once storage and accounts exist. -->
+            </section>
+
+            <section class="policy-block" id="your-rights">
+                <h2 class="policy-heading">9. Your Privacy Rights</h2>
+                <p class="policy-text">
+                    Depending on where you live, you may have rights to access, correct, delete,
+                    restrict, or object to the processing of your personal information, or to
+                    withdraw consent. Because Spendly does not currently store personal
+                    information, these rights cannot yet be exercised against stored data.
+                </p>
+                <p class="policy-text">
+                    Once account and expense storage are implemented, a process for submitting
+                    privacy requests will need to be provided. Questions about this policy can
+                    be sent to the contact placeholder listed below.
+                </p>
+                <!-- DEVELOPER: Identify the privacy laws that apply to your target users and add a request process before launch. -->
+            </section>
+
+            <section class="policy-block" id="childrens-privacy">
+                <h2 class="policy-heading">10. Children's Privacy</h2>
+                <p class="policy-text">
+                    Spendly is intended for general personal finance use and is not directed to
+                    children. The application does not currently collect personal information
+                    from anyone, including children, and it does not offer age verification or
+                    parental consent features.
+                </p>
+                <p class="policy-text">
+                    If features change in a way that could involve children's information,
+                    this section should be revised to reflect the applicable requirements.
+                </p>
+                <!-- DEVELOPER: Confirm the minimum age and any parental consent requirements for your target jurisdictions. -->
+            </section>
+
+            <section class="policy-block" id="changes">
+                <h2 class="policy-heading">11. Changes to This Privacy Policy</h2>
+                <p class="policy-text">
+                    Spendly may update this Privacy Policy as the application evolves. When
+                    changes are made, the "Last updated" date at the top of this page should be
+                    revised.
+                </p>
+                <p class="policy-text">
+                    Because Spendly does not currently have user accounts or a contact list, it
+                    cannot directly notify users of changes. Please review this page
+                    periodically for the current policy.
+                </p>
+                <!-- DEVELOPER: Add a notification method (for example, an in-app notice or email) if accounts are added. -->
+            </section>
+
+            <section class="policy-block" id="contact">
+                <h2 class="policy-heading">12. Contact Information</h2>
+                <p class="policy-text">
+                    If you have questions about this Privacy Policy, contact the developer at:
+                    <span class="policy-placeholder">[contact email placeholder — to be added by the developer]</span>
+                </p>
+                <p class="policy-text">
+                    No company name, legal entity, or mailing address has been established for
+                    this project yet. Those details will need to be added before this policy is
+                    used publicly.
+                </p>
+                <!-- DEVELOPER: Replace the contact email placeholder and add your legal identity and address where required. -->
+            </section>
+
+        </article>
+
+    </div>
+</section>
+
+{% endblock %}
