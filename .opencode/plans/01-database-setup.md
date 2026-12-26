@@ -1,6 +1,6 @@
 # Implementation Plan — 01 Database Setup
 
-**Source spec:** `.opencode/spec/database-setup.md`
+**Source spec:** `.opencode/spec/01-database-setup.md`
 **Branch:** `feature/database-setup`
 **Goal:** Replace the `database/db.py` stub with a working SQLite data layer and initialize/seed it on app startup.
 

@@ -48,6 +48,14 @@ Implement these 3 functions using SQLite (no ORM):
 2. `init_db()` — creates tables using `CREATE TABLE IF NOT EXISTS`.
 3. `seed_db()` — inserts sample data for development.
 
+## Spec Workflow
+
+- Feature specs live in `.opencode/spec/` as `NN-<feature-slug>.md`.
+- Implementation plans live in `.opencode/plans/` as `NN-<feature-slug>.md`.
+- Step numbers are zero-padded to 2 digits and increment from the
+  highest existing `NN-` prefix in those folders.
+- Project commands live in `.opencode/commands/`.
+
 ## Rules / Gotchas
 
 - No blueprints, no app factory. Add routes directly in `app.py`.
