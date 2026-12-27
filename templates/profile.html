@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Your profile — Spendly{% endblock %}
+
+{% block content %}
+
+<section class="profile-section">
+    <div class="profile-container">
+
+        <header class="profile-header">
+            <div class="profile-avatar" aria-hidden="true">{{ initials }}</div>
+            <div class="profile-identity">
+                <h1 class="profile-name">{{ user["name"] }}</h1>
+                <p class="profile-email">{{ user["email"] }}</p>
+                <p class="profile-meta">Member since {{ member_since }}</p>
+            </div>
+        </header>
+
+        <div class="profile-stats">
+            <div class="profile-stat">
+                <p class="profile-stat-label">Total spent</p>
+                <p class="profile-stat-value">{{ total_spent|inr }}</p>
+            </div>
+            <div class="profile-stat">
+                <p class="profile-stat-label">Transactions</p>
+                <p class="profile-stat-value">{{ expense_count }}</p>
+            </div>
+            <div class="profile-stat">
+                <p class="profile-stat-label">Top category</p>
+                <p class="profile-stat-value">{{ top_category }}</p>
+            </div>
+        </div>
+
+        <div class="profile-grid">
+            <section class="profile-card profile-transactions">
+                <h2 class="profile-card-title">Recent Transactions</h2>
+
+                {% if recent_transactions %}
+                <div class="profile-table-wrap">
+                    <table class="profile-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Date</th>
+                                <th scope="col">Description</th>
+                                <th scope="col">Category</th>
+                                <th scope="col">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for tx in recent_transactions %}
+                            <tr>
+                                <td class="profile-tx-date">{{ tx.date }}</td>
+                                <td class="profile-tx-description">{{ tx.description }}</td>
+                                <td>
+                                    <span class="profile-badge profile-badge-{{ tx.category|lower }}">{{ tx.category }}</span>
+                                </td>
+                                <td class="profile-tx-amount">{{ tx.amount|inr }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="profile-empty">
+                    <p class="profile-empty-title">No expenses yet.</p>
+                    <p class="profile-empty-body">Your recent transactions will appear here once you log your first expense.</p>
+                </div>
+                {% endif %}
+            </section>
+
+            <section class="profile-card profile-categories">
+                <h2 class="profile-card-title">By Category</h2>
+
+                {% if categories %}
+                <ul class="profile-category-list">
+                    {% for item in categories %}
+                    <li class="profile-category-row">
+                        <div class="profile-category-head">
+                            <span class="profile-category-name">{{ item.category }}</span>
+                            <span class="profile-category-amount">{{ item.total|inr }}</span>
+                        </div>
+                        <div class="profile-category-track">
+                            <div class="profile-category-fill profile-fill-{{ item.category|lower }}" style="width: {{ item.percent }}%"></div>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <div class="profile-empty profile-empty-compact">
+                    <p class="profile-empty-body">No category data yet.</p>
+                </div>
+                {% endif %}
+            </section>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

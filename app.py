@@ -1,6 +1,7 @@
 import os
 import re
 import sqlite3
+from datetime import datetime
 
 from flask import Flask, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -11,6 +12,32 @@ app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-key-change-me")
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+
+
+@app.template_filter("inr")
+def format_inr(amount):
+    return f"₹{float(amount):,.2f}"
+
+
+@app.context_processor
+def inject_nav_user():
+    user_id = session.get("user_id")
+    if not user_id:
+        return {"nav_user_name": ""}
+
+    conn = get_db()
+    try:
+        row = conn.execute(
+            "SELECT name FROM users WHERE id = ?", (user_id,)
+        ).fetchone()
+    finally:
+        conn.close()
+
+    if row is None:
+        return {"nav_user_name": ""}
+    words = row["name"].split()
+    return {"nav_user_name": words[0] if words else row["name"]}
+
 
 with app.app_context():
     init_db()
@@ -72,7 +99,7 @@ def register():
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if session.get("user_id"):
-        return redirect(url_for("landing"))
+        return redirect(url_for("profile"))
 
     if request.method == "POST":
         email = request.form.get("email", "").strip().lower()
@@ -95,7 +122,7 @@ def login():
 
         session.clear()
         session["user_id"] = user["id"]
-        return redirect(url_for("landing"))
+        return redirect(url_for("profile"))
 
     return render_template("login.html")
 
@@ -122,7 +149,107 @@ def logout():
 
 @app.route("/profile")
 def profile():
-    return "Profile page — coming in Step 4"
+    user_id = session.get("user_id")
+    if not user_id:
+        return redirect(url_for("login"))
+
+    conn = get_db()
+    try:
+        user = conn.execute(
+            "SELECT id, name, email, created_at FROM users WHERE id = ?",
+            (user_id,),
+        ).fetchone()
+        if user is None:
+            session.clear()
+            return redirect(url_for("login"))
+
+        summary = conn.execute(
+            """
+            SELECT COUNT(*) AS expense_count,
+                   COALESCE(SUM(amount), 0) AS total_spent
+            FROM expenses
+            WHERE user_id = ?
+            """,
+            (user_id,),
+        ).fetchone()
+        category_rows = conn.execute(
+            """
+            SELECT category, SUM(amount) AS total
+            FROM expenses
+            WHERE user_id = ?
+            GROUP BY category
+            ORDER BY total DESC, category ASC
+            """,
+            (user_id,),
+        ).fetchall()
+        recent_rows = conn.execute(
+            """
+            SELECT amount, category, date, description
+            FROM expenses
+            WHERE user_id = ?
+            ORDER BY date DESC, id DESC
+            LIMIT 5
+            """,
+            (user_id,),
+        ).fetchall()
+    finally:
+        conn.close()
+
+    total_spent = float(summary["total_spent"] or 0)
+    max_category_total = (
+        float(category_rows[0]["total"]) if category_rows else 0
+    )
+    categories = [
+        {
+            "category": row["category"],
+            "total": float(row["total"]),
+            "percent": round(
+                (row["total"] / max_category_total) * 100, 1
+            )
+            if max_category_total
+            else 0,
+        }
+        for row in category_rows
+    ]
+    top_category = categories[0]["category"] if categories else "—"
+
+    recent_transactions = []
+    for row in recent_rows:
+        try:
+            date_display = datetime.strptime(
+                row["date"], "%Y-%m-%d"
+            ).strftime("%d %b %Y")
+        except (TypeError, ValueError):
+            date_display = row["date"]
+        recent_transactions.append(
+            {
+                "date": date_display,
+                "description": row["description"] or "—",
+                "category": row["category"],
+                "amount": float(row["amount"]),
+            }
+        )
+
+    words = user["name"].split()
+    initials = "".join(word[0] for word in words[:2]).upper() or "U"
+    try:
+        member_since = datetime.strptime(
+            user["created_at"], "%Y-%m-%d %H:%M:%S"
+        ).strftime("%d %b %Y")
+    except (TypeError, ValueError):
+        member_since = user["created_at"]
+
+    return render_template(
+        "profile.html",
+        user=user,
+        initials=initials,
+        member_since=member_since,
+        expense_count=summary["expense_count"],
+        total_spent=total_spent,
+        top_category=top_category,
+        categories=categories,
+        recent_transactions=recent_transactions,
+    )
 
 
 @app.route("/expenses/add")
