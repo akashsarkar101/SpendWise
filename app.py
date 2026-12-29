@@ -1,7 +1,8 @@
 import os
 import re
 import sqlite3
-from datetime import datetime
+from calendar import monthrange
+from datetime import date, datetime
 
 from flask import Flask, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -12,6 +13,18 @@ app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-secret-key-change-me")
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+
+INVALID_DATE_RANGE_ERROR = "Please choose a valid date range."
+
+
+def first_day_of_month(today, months_back=0):
+    total = today.year * 12 + (today.month - 1) - months_back
+    year, month_index = divmod(total, 12)
+    return date(year, month_index + 1, 1)
+
+
+def last_day_of_month(today):
+    return date(today.year, today.month, monthrange(today.year, today.month)[1])
 
 
 @app.template_filter("inr")
@@ -153,6 +166,61 @@ def profile():
     if not user_id:
         return redirect(url_for("login"))
 
+    date_from = request.args.get("date_from", "").strip()
+    date_to = request.args.get("date_to", "").strip()
+
+    error = None
+    from_dt = to_dt = None
+    try:
+        if date_from:
+            from_dt = datetime.strptime(date_from, "%Y-%m-%d")
+        if date_to:
+            to_dt = datetime.strptime(date_to, "%Y-%m-%d")
+    except ValueError:
+        error = INVALID_DATE_RANGE_ERROR
+    else:
+        if from_dt and to_dt and from_dt > to_dt:
+            error = INVALID_DATE_RANGE_ERROR
+
+    # Only the fixed literals below may enter where_clause;
+    # user input goes in params and is bound via ? placeholders.
+    where_clause = "WHERE user_id = ?"
+    params = [user_id]
+    if error is None:
+        if date_from:
+            where_clause += " AND date >= ?"
+            params.append(from_dt.date().isoformat())
+        if date_to:
+            where_clause += " AND date <= ?"
+            params.append(to_dt.date().isoformat())
+
+    today = date.today()
+    this_month_from = first_day_of_month(today).isoformat()
+    this_month_to = last_day_of_month(today).isoformat()
+    preset_ranges = [
+        ("this_month", "This Month", this_month_from, this_month_to),
+        (
+            "last_3_months",
+            "Last 3 Months",
+            first_day_of_month(today, months_back=2).isoformat(),
+            this_month_to,
+        ),
+        (
+            "last_6_months",
+            "Last 6 Months",
+            first_day_of_month(today, months_back=5).isoformat(),
+            this_month_to,
+        ),
+    ]
+    active_preset = next(
+        (
+            name
+            for name, _label, start, end in preset_ranges
+            if (date_from, date_to) == (start, end)
+        ),
+        "custom" if (date_from or date_to) else "all",
+    )
+
     conn = get_db()
     try:
         user = conn.execute(
@@ -163,35 +231,28 @@ def profile():
             session.clear()
             return redirect(url_for("login"))
 
-        summary = conn.execute(
-            """
-            SELECT COUNT(*) AS expense_count,
-                   COALESCE(SUM(amount), 0) AS total_spent
-            FROM expenses
-            WHERE user_id = ?
-            """,
-            (user_id,),
-        ).fetchone()
-        category_rows = conn.execute(
-            """
-            SELECT category, SUM(amount) AS total
-            FROM expenses
-            WHERE user_id = ?
-            GROUP BY category
-            ORDER BY total DESC, category ASC
-            """,
-            (user_id,),
-        ).fetchall()
-        recent_rows = conn.execute(
-            """
-            SELECT amount, category, date, description
-            FROM expenses
-            WHERE user_id = ?
-            ORDER BY date DESC, id DESC
-            LIMIT 5
-            """,
-            (user_id,),
-        ).fetchall()
+        summary_sql = (
+            "SELECT COUNT(*) AS expense_count, "
+            "COALESCE(SUM(amount), 0) AS total_spent "
+            "FROM expenses " + where_clause
+        )
+        summary = conn.execute(summary_sql, params).fetchone()
+
+        category_sql = (
+            "SELECT category, SUM(amount) AS total "
+            "FROM expenses " + where_clause + " "
+            "GROUP BY category "
+            "ORDER BY total DESC, category ASC"
+        )
+        category_rows = conn.execute(category_sql, params).fetchall()
+
+        recent_sql = (
+            "SELECT amount, category, date, description "
+            "FROM expenses " + where_clause + " "
+            "ORDER BY date DESC, id DESC "
+            "LIMIT 5"
+        )
+        recent_rows = conn.execute(recent_sql, params).fetchall()
     finally:
         conn.close()
 
@@ -249,6 +310,11 @@ def profile():
         top_category=top_category,
         categories=categories,
         recent_transactions=recent_transactions,
+        date_from=date_from,
+        date_to=date_to,
+        error=error,
+        active_preset=active_preset,
+        preset_ranges=preset_ranges,
     )
 
 

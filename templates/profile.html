@@ -16,6 +16,31 @@
             </div>
         </header>
 
+        <section class="profile-card profile-filter">
+            {% if error %}
+            <div class="auth-error">{{ error }}</div>
+            {% endif %}
+            <div class="profile-filter-row">
+                <div class="profile-filter-presets">
+                    <a class="profile-filter-pill{% if active_preset == 'all' %} is-active{% endif %}"
+                       href="{{ url_for('profile') }}">All Time</a>
+                    {% for name, label, start, end in preset_ranges %}
+                    <a class="profile-filter-pill{% if active_preset == name %} is-active{% endif %}"
+                       href="{{ url_for('profile', date_from=start, date_to=end) }}">{{ label }}</a>
+                    {% endfor %}
+                </div>
+                <span class="profile-filter-divider" aria-hidden="true"></span>
+                <form class="profile-filter-form" method="GET" action="{{ url_for('profile') }}">
+                    <input type="date" id="date_from" name="date_from" class="form-input profile-filter-date"
+                           value="{{ date_from|default('') }}" aria-label="From date">
+                    <span class="profile-filter-to">to</span>
+                    <input type="date" id="date_to" name="date_to" class="form-input profile-filter-date"
+                           value="{{ date_to|default('') }}" aria-label="To date">
+                    <button type="submit" class="profile-filter-apply">Apply</button>
+                </form>
+            </div>
+        </section>
+
         <div class="profile-stats">
             <div class="profile-stat">
                 <p class="profile-stat-label">Total spent</p>
