@@ -252,6 +252,115 @@ def profile():
     )
 
 
+@app.route("/profile/edit", methods=["GET", "POST"])
+def edit_profile():
+    user_id = session.get("user_id")
+    if not user_id:
+        return redirect(url_for("login"))
+
+    conn = get_db()
+    try:
+        user = conn.execute(
+            "SELECT id, name, email FROM users WHERE id = ?", (user_id,)
+        ).fetchone()
+    finally:
+        conn.close()
+
+    if user is None:
+        session.clear()
+        return redirect(url_for("login"))
+
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+        email = request.form.get("email", "").strip().lower()
+
+        error = None
+        if not name:
+            error = "Name is required."
+        elif not email or not EMAIL_RE.fullmatch(email):
+            error = "Please enter a valid email address."
+
+        if error:
+            return render_template(
+                "profile_edit.html", error=error, name=name, email=email
+            )
+
+        conn = get_db()
+        try:
+            conn.execute(
+                "UPDATE users SET name = ?, email = ? WHERE id = ?",
+                (name, email, user_id),
+            )
+            conn.commit()
+        except sqlite3.IntegrityError:
+            conn.rollback()
+            return render_template(
+                "profile_edit.html",
+                error="An account with this email already exists.",
+                name=name,
+                email=email,
+            )
+        finally:
+            conn.close()
+
+        return redirect(url_for("profile"))
+
+    return render_template(
+        "profile_edit.html", name=user["name"], email=user["email"]
+    )
+
+
+@app.route("/profile/change-password", methods=["GET", "POST"])
+def change_password():
+    user_id = session.get("user_id")
+    if not user_id:
+        return redirect(url_for("login"))
+
+    conn = get_db()
+    try:
+        user = conn.execute(
+            "SELECT id, password_hash FROM users WHERE id = ?", (user_id,)
+        ).fetchone()
+    finally:
+        conn.close()
+
+    if user is None:
+        session.clear()
+        return redirect(url_for("login"))
+
+    if request.method == "POST":
+        current_password = request.form.get("current_password", "")
+        new_password = request.form.get("new_password", "")
+        confirm_password = request.form.get("confirm_password", "")
+
+        error = None
+        if not check_password_hash(user["password_hash"], current_password):
+            error = "Current password is incorrect."
+        elif len(new_password) < 8:
+            error = "Password must be at least 8 characters."
+        elif new_password != confirm_password:
+            error = "Passwords do not match."
+        elif new_password == current_password:
+            error = "New password must be different from your current password."
+
+        if error:
+            return render_template("change_password.html", error=error)
+
+        conn = get_db()
+        try:
+            conn.execute(
+                "UPDATE users SET password_hash = ? WHERE id = ?",
+                (generate_password_hash(new_password), user_id),
+            )
+            conn.commit()
+        finally:
+            conn.close()
+
+        return redirect(url_for("profile"))
+
+    return render_template("change_password.html")
+
+
 @app.route("/expenses/add")
 def add_expense():
     return "Add expense — coming in Step 7"
