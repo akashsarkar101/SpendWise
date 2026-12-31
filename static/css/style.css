@@ -904,20 +904,30 @@ a { color: inherit; text-decoration: none; }
     font-size: 0.9rem;
 }
 
-.profile-filter-apply {
+.profile-filter-apply,
+.profile-add-expense {
     background: var(--accent);
     color: var(--paper-card);
-    border: none;
     border-radius: 999px;
     padding: 0.45rem 1.1rem;
-    font-family: var(--font-body);
     font-size: 0.9rem;
     font-weight: 500;
-    cursor: pointer;
     transition: background 0.2s;
 }
 
-.profile-filter-apply:hover { background: var(--ink); }
+.profile-filter-apply {
+    border: none;
+    font-family: var(--font-body);
+    cursor: pointer;
+}
+
+.profile-add-expense {
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.profile-filter-apply:hover,
+.profile-add-expense:hover { background: var(--ink); }
 
 .profile-stats {
     display: grid;
