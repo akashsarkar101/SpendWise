@@ -14,6 +14,8 @@
                 <p class="profile-email">{{ user["email"] }}</p>
                 <p class="profile-meta">Member since {{ member_since }}</p>
             </div>
+            <a class="profile-add-expense"
+               href="{{ url_for('add_expense') }}">+ Add expense</a>
         </header>
 
         <section class="profile-card profile-filter">

@@ -1,3 +1,4 @@
+import math
 import os
 import re
 import sqlite3
@@ -16,6 +17,16 @@ EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 INVALID_DATE_RANGE_ERROR = "Please choose a valid date range."
 
+EXPENSE_CATEGORIES = [
+    "Food",
+    "Transport",
+    "Bills",
+    "Health",
+    "Entertainment",
+    "Shopping",
+    "Other",
+]
+
 
 def first_day_of_month(today, months_back=0):
     total = today.year * 12 + (today.month - 1) - months_back
@@ -25,6 +36,34 @@ def first_day_of_month(today, months_back=0):
 
 def last_day_of_month(today):
     return date(today.year, today.month, monthrange(today.year, today.month)[1])
+
+
+def session_user_id(conn):
+    """Return the logged-in user's id, or None (clearing a stale session)."""
+    user_id = session.get("user_id")
+    if not user_id:
+        return None
+    user = conn.execute(
+        "SELECT id FROM users WHERE id = ?", (user_id,)
+    ).fetchone()
+    if user is None:
+        session.clear()
+        return None
+    return user_id
+
+
+def render_add_expense_form(
+    error=None, amount="", category="", date_text="", description=""
+):
+    return render_template(
+        "add_expense.html",
+        error=error,
+        categories=EXPENSE_CATEGORIES,
+        amount=amount,
+        category=category,
+        date=date_text,
+        description=description,
+    )
 
 
 @app.template_filter("inr")
@@ -162,10 +201,6 @@ def logout():
 
 @app.route("/profile")
 def profile():
-    user_id = session.get("user_id")
-    if not user_id:
-        return redirect(url_for("login"))
-
     date_from = request.args.get("date_from", "").strip()
     date_to = request.args.get("date_to", "").strip()
 
@@ -181,18 +216,6 @@ def profile():
     else:
         if from_dt and to_dt and from_dt > to_dt:
             error = INVALID_DATE_RANGE_ERROR
-
-    # Only the fixed literals below may enter where_clause;
-    # user input goes in params and is bound via ? placeholders.
-    where_clause = "WHERE user_id = ?"
-    params = [user_id]
-    if error is None:
-        if date_from:
-            where_clause += " AND date >= ?"
-            params.append(from_dt.date().isoformat())
-        if date_to:
-            where_clause += " AND date <= ?"
-            params.append(to_dt.date().isoformat())
 
     today = date.today()
     this_month_from = first_day_of_month(today).isoformat()
@@ -223,13 +246,26 @@ def profile():
 
     conn = get_db()
     try:
+        user_id = session_user_id(conn)
+        if user_id is None:
+            return redirect(url_for("login"))
+
+        # Only the fixed literals below may enter where_clause;
+        # user input goes in params and is bound via ? placeholders.
+        where_clause = "WHERE user_id = ?"
+        params = [user_id]
+        if error is None:
+            if date_from:
+                where_clause += " AND date >= ?"
+                params.append(from_dt.date().isoformat())
+            if date_to:
+                where_clause += " AND date <= ?"
+                params.append(to_dt.date().isoformat())
+
         user = conn.execute(
             "SELECT id, name, email, created_at FROM users WHERE id = ?",
             (user_id,),
         ).fetchone()
-        if user is None:
-            session.clear()
-            return redirect(url_for("login"))
 
         summary_sql = (
             "SELECT COUNT(*) AS expense_count, "
@@ -318,9 +354,69 @@ def profile():
     )
 
 
-@app.route("/expenses/add")
+@app.route("/expenses/add", methods=["GET", "POST"])
 def add_expense():
-    return "Add expense — coming in Step 7"
+    conn = get_db()
+    try:
+        user_id = session_user_id(conn)
+        if user_id is None:
+            return redirect(url_for("login"))
+
+        if request.method == "GET":
+            return render_add_expense_form(
+                date_text=date.today().isoformat()
+            )
+
+        amount_text = request.form.get("amount", "").strip()
+        category = request.form.get("category", "").strip()
+        date_text = request.form.get("date", "").strip()
+        description = request.form.get("description", "").strip()
+
+        def render_error(message):
+            return render_add_expense_form(
+                error=message,
+                amount=amount_text,
+                category=category,
+                date_text=date_text,
+                description=description,
+            )
+
+        try:
+            amount = float(amount_text)
+            if not math.isfinite(amount):
+                raise ValueError
+        except (TypeError, ValueError):
+            return render_error("Please enter a valid amount.")
+        if amount <= 0:
+            return render_error("Amount must be greater than zero.")
+        if category not in EXPENSE_CATEGORIES:
+            return render_error("Please choose a category.")
+        try:
+            datetime.strptime(date_text, "%Y-%m-%d")
+        except ValueError:
+            return render_error("Please enter a valid date.")
+
+        try:
+            conn.execute(
+                "INSERT INTO expenses "
+                "(user_id, amount, category, date, description) "
+                "VALUES (?, ?, ?, ?, ?)",
+                (
+                    user_id,
+                    amount,
+                    category,
+                    date_text,
+                    description if description else None,
+                ),
+            )
+            conn.commit()
+        except sqlite3.IntegrityError:
+            conn.rollback()
+            return render_error("Could not save expense. Please try again.")
+
+        return redirect(url_for("profile"))
+    finally:
+        conn.close()
 
 
 @app.route("/expenses/<int:id>/edit")
